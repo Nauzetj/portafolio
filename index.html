@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hender Rodríguez | Ingeniero de Sistemas & ERP Specialist</title>
+    <meta name="description"
+        content="Portafolio profesional de Hender José Rodríguez Villarroel – Ingeniero de Sistemas especialista en ERP, optimización de procesos y soluciones con IA." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        /* ── CSS VARIABLES ── */
+        :root {
+            --bg-dark: #0a0e1a;
+            --bg-card: #111827;
+            --bg-card2: #1a2235;
+            --accent: #3b82f6;
+            --accent2: #6366f1;
+            --accent-glow: #3b82f655;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border: #1e2d44;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --radius: 14px;
+            --shadow: 0 4px 32px rgba(59, 130, 246, .15);
+        }
+
+        /* ── RESET & BASE ── */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        /* ── SCROLLBAR ── */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        /* ── UTILITY ── */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 700;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #fff 30%, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-sub {
+            color: var(--text-muted);
+            margin-bottom: 52px;
+            font-size: .95rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: .75rem;
+            font-weight: 600;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+        }
+
+        .badge-blue {
+            background: rgba(59, 130, 246, .15);
+            color: var(--accent);
+            border: 1px solid rgba(59, 130, 246, .3);
+        }
+
+        .badge-green {
+            background: rgba(16, 185, 129, .15);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, .3);
+        }
+
+        .badge-amber {
+            background: rgba(245, 158, 11, .15);
+            color: var(--warning);
+            border: 1px solid rgba(245, 158, 11, .3);
+        }
+
+        /* ── ANIMATED GRADIENT BG ── */
+        .bg-mesh {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-mesh::before {
+            content: '';
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(59, 130, 246, .18) 0%, transparent 70%);
+            top: -200px;
+            left: -200px;
+            animation: float1 12s ease-in-out infinite alternate;
+        }
+
+        .bg-mesh::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(99, 102, 241, .14) 0%, transparent 70%);
+            bottom: 0;
+            right: -100px;
+            animation: float2 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes float1 {
+            to {
+                transform: translate(80px, 100px);
+            }
+        }
+
+        @keyframes float2 {
+            to {
+                transform: translate(-60px, -80px);
+            }
+        }
+
+        /* ── NAVBAR ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 16px 0;
+            background: rgba(10, 14, 26, .85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: padding .3s;
+        }
+
+        nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: .875rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: color .2s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transition: transform .25s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            color: var(--text);
+            font-size: 1.4rem;
+        }
+
+        @media(max-width:768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: var(--bg-card);
+                padding: 24px;
+                gap: 16px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+        }
+
+        /* ── HERO ── */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 60px;
+            align-items: center;
+        }
+
+        @media(max-width:768px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hero-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .eyebrow-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, .25);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            50% {
+                box-shadow: 0 0 0 7px rgba(16, 185, 129, .1);
+            }
+        }
+
+        .eyebrow-text {
+            font-size: .8rem;
+            letter-spacing: .1em;
+            color: var(--success);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .hero-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.4rem, 5.5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .hero-name span {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-title {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            font-weight: 400;
+        }
+
+        .hero-value {
+            font-size: .95rem;
+            color: var(--text-muted);
+            max-width: 520px;
+            margin-bottom: 36px;
+            line-height: 1.8;
+            padding: 16px 20px;
+            background: rgba(59, 130, 246, .06);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .hero-value strong {
+            color: var(--text);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: .95rem;
+            cursor: pointer;
+            transition: all .25s;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, .35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(59, 130, 246, .5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-card);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-avatar {
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            box-shadow: 0 0 60px rgba(59, 130, 246, .3);
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .hero-avatar::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            z-index: -1;
+            animation: spin 8s linear infinite;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            padding: 3px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: .75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: .08em;
+        }
+
+        /* ── ABOUT ── */
+        #about .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        @media(max-width:768px) {
+            #about .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .about-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            transition: transform .2s, border-color .2s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .about-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .about-card h3 i {
+            color: var(--accent);
+        }
+
+        .about-card p {
+            font-size: .9rem;
+            color: var(--text-muted);
+        }
+
+        /* ── SKILLS ── */
+        #skills .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            transition: all .25s;
+        }
+
+        .skill-card:hover {
+            border-color: var(--accent);
+            box-shadow: var(--shadow);
+            transform: translateY(-3px);
+        }
+
+        .skill-card-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .skill-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, .2), rgba(99, 102, 241, .2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+
+        .skill-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            padding: 5px 12px;
+            background: rgba(59, 130, 246, .1);
+            border: 1px solid rgba(59, 130, 246, .2);
+            border-radius: 6px;
+            font-size: .78rem;
+            color: var(--text-muted);
+            transition: all .2s;
+        }
+
+        .skill-tag:hover {
+            background: rgba(59, 130, 246, .2);
+            color: var(--text);
+        }
+
+        .skill-bar-wrap {
+            margin-top: 16px;
+        }
+
+        .skill-bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: .78rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .skill-bar-track {
+            height: 6px;
+            background: var(--border);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            width: 0;
+            transition: width 1.2s ease;
+        }
+
+        /* ── SPECIALTIES ── */
+        #specialties .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .spec-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px 24px;
+            text-align: center;
+            transition: all .3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .spec-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            opacity: 0;
+            transition: opacity .3s;
+        }
+
+        .spec-card:hover::before {
+            opacity: 1;
+        }
+
+        .spec-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+            border-color: var(--accent);
+        }
+
+        .spec-icon {
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+        }
+
+        .spec-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .spec-card p {
+            font-size: .85rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* ── EXPERIENCE ── */
+        #experience .timeline {
+            position: relative;
+            padding-left: 32px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -28px;
+            top: 6px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, .2);
+        }
+
+        .timeline-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: all .25s;
+        }
+
+        .timeline-card:hover {
+            border-color: var(--accent);
+            transform: translateX(4px);
+        }
+
+        .timeline-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .timeline-company {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .timeline-role {
+            font-size: .85rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .timeline-period {
+            font-size: .78rem;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(59, 130, 246, .1);
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .timeline-desc {
+            font-size: .875rem;
+            color: var(--text-muted);
+        }
+
+        .timeline-desc li {
+            margin-bottom: 6px;
+            list-style: none;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .timeline-desc li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* ── PORTFOLIO ── */
+        #portfolio .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .portfolio-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            transition: all .3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(59, 130, 246, .04), rgba(99, 102, 241, .04));
+            opacity: 0;
+            transition: opacity .3s;
+        }
+
+        .portfolio-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .portfolio-card:hover::after {
+            opacity: 1;
+        }
+
+        .portfolio-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: rgba(59, 130, 246, .12);
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+
+        .portfolio-icon {
+            font-size: 1.8rem;
+            margin-bottom: 14px;
+        }
+
+        .portfolio-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .portfolio-card p {
+            font-size: .875rem;
+            color: var(--text-muted);
+            line-height: 1.75;
+            margin-bottom: 16px;
+        }
+
+        .portfolio-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .portfolio-tag {
+            padding: 3px 10px;
+            font-size: .72rem;
+            border-radius: 5px;
+            background: rgba(99, 102, 241, .1);
+            color: var(--accent2);
+            border: 1px solid rgba(99, 102, 241, .2);
+        }
+
+        /* ── CONTACT ── */
+        #contact .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        @media(max-width:768px) {
+            #contact .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .contact-info h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            font-size: .9rem;
+            margin-bottom: 28px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            transition: all .2s;
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent);
+            transform: translateX(4px);
+        }
+
+        .contact-item-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 9px;
+            background: rgba(59, 130, 246, .15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item-text span {
+            display: block;
+            font-size: .75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: .06em;
+        }
+
+        .contact-item-text strong {
+            font-size: .9rem;
+        }
+
+        .contact-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+        }
+
+        .contact-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            margin-bottom: 8px;
+        }
+
+        .contact-card p {
+            color: var(--text-muted);
+            font-size: .85rem;
+            margin-bottom: 24px;
+        }
+
+        .cv-preview {
+            background: var(--bg-card2);
+            border: 1px dashed var(--border);
+            border-radius: 10px;
+            padding: 28px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .cv-preview i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .cv-preview p {
+            font-size: .85rem;
+            color: var(--text-muted);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer .footer-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: .82rem;
+        }
+
+        /* ── PRINT ── */
+        @page {
+            margin: 16mm 14mm;
+            size: A4;
+        }
+
+        @media print {
+
+            /* ── Visibilidad de fade-in (JS no anima en print) ── */
+            .fade-in {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+
+            /* ── Ocultar UI interactiva ── */
+            nav,
+            .bg-mesh,
+            .hero-cta,
+            .hamburger,
+            #contact,
+            footer,
+            .hero-avatar,
+            .eyebrow-dot {
+                display: none !important;
+            }
+
+            /* ── Mostrar portafolio en print ── */
+            #portfolio {
+                display: block !important;
+            }
+
+            /* ── Colores exactos ── */
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            body {
+                background: #fff !important;
+                color: #111 !important;
+                font-size: 10pt;
+                line-height: 1.5;
+            }
+
+            /* ── Títulos de sección: no dejar huérfanos ── */
+            .section-title,
+            .section-sub,
+            section>.fade-in,
+            section>.container>.fade-in {
+                break-after: avoid !important;
+                page-break-after: avoid !important;
+            }
+
+            /* ── Preservar color en títulos ── */
+            .hero-name span,
+            .section-title {
+                -webkit-text-fill-color: #1a3c8f !important;
+                background: none !important;
+                color: #1a3c8f !important;
+            }
+
+            .section-sub,
+            .eyebrow-text {
+                color: #475569 !important;
+            }
+
+            /* ── No cortar tarjetas entre páginas ── */
+            .about-card,
+            .skill-card,
+            .spec-card,
+            .portfolio-card,
+            .timeline-card,
+            .timeline-item {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            /* ── Secciones compactas ── */
+            section {
+                padding: 20px 0 !important;
+            }
+
+            /* ── Grids 2 columnas en print ── */
+            .about-grid,
+            .skills-grid,
+            .spec-grid,
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 10px !important;
+            }
+
+            /* ── Hero compacto ── */
+            #hero {
+                min-height: unset !important;
+                padding-top: 0 !important;
+            }
+
+            .hero-inner {
+                grid-template-columns: 1fr !important;
+                gap: 16px !important;
+            }
+
+            .hero-stats {
+                gap: 16px !important;
+                margin-top: 16px !important;
+            }
+
+            .stat-value {
+                font-size: 1.3rem !important;
+            }
+
+            /* ── Tarjetas estilo print ── */
+            .about-card,
+            .skill-card,
+            .spec-card,
+            .portfolio-card,
+            .timeline-card {
+                background: #f8fafc !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                padding: 14px !important;
+            }
+
+            /* ── Ocultar emojis e iconos grandes que no renderizan ── */
+            .portfolio-num,
+            .portfolio-icon,
+            .spec-icon {
+                display: none !important;
+            }
+
+            /* ── Barras de progreso ── */
+            .skill-bar-track {
+                background: #e2e8f0 !important;
+            }
+
+            .skill-bar-fill {
+                background: #1a3c8f !important;
+            }
+
+            /* ── Mostrar barras con ancho correcto ── */
+            [data-width="95"] {
+                width: 95% !important;
+            }
+
+            [data-width="90"] {
+                width: 90% !important;
+            }
+
+            [data-width="88"] {
+                width: 88% !important;
+            }
+
+            [data-width="85"] {
+                width: 85% !important;
+            }
+
+            [data-width="84"] {
+                width: 84% !important;
+            }
+
+            [data-width="82"] {
+                width: 82% !important;
+            }
+
+            [data-width="80"] {
+                width: 80% !important;
+            }
+
+            [data-width="75"] {
+                width: 75% !important;
+            }
+
+            /* ── Timeline ── */
+            .timeline::before {
+                background: #1a3c8f !important;
+            }
+
+            .timeline-dot {
+                background: #1a3c8f !important;
+            }
+
+            .timeline-role {
+                color: #1a3c8f !important;
+            }
+
+            .timeline-company,
+            .timeline-desc,
+            .timeline-desc li,
+            .spec-card p,
+            .portfolio-card p,
+            .about-card p,
+            .hero-value {
+                color: #334155 !important;
+            }
+
+            .timeline-company,
+            strong,
+            .hero-value strong {
+                font-weight: 700 !important;
+                color: #0f172a !important;
+            }
+
+            /* ── Ocultar enlace URL del navegador ── */
+            a[href]::after {
+                content: none !important;
+            }
+
+            /* ── Tags de skills y portfolio ── */
+            .skill-tag,
+            .portfolio-tag {
+                background: #e2e8f0 !important;
+                color: #334155 !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+
+            /* ── Badge ── */
+            .badge-green,
+            .badge-blue {
+                background: #e2e8f0 !important;
+                color: #334155 !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+        }
+
+        /* ── FADE-IN ANIMATION ── */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .6s ease, transform .6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Animated background -->
+    <div class="bg-mesh" aria-hidden="true"></div>
+
+    <!-- ── NAVBAR ── -->
+    <nav id="navbar">
+        <div class="container">
+            <span class="nav-logo">HR // Portafolio</span>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">Sobre Mí</a></li>
+                <li><a href="#skills">Habilidades</a></li>
+                <li><a href="#specialties">Especialidades</a></li>
+                <li><a href="#experience">Experiencia</a></li>
+                <li><a href="#portfolio">Proyectos</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+            <span class="hamburger" id="hamburger" aria-label="Menú"><i class="fas fa-bars"></i></span>
+        </div>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <section id="hero" class="container">
+        <div class="hero-inner">
+            <div>
+                <div class="hero-eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    <span class="eyebrow-text">Disponible para proyectos</span>
+                </div>
+                <h1 class="hero-name">
+                    Hender José<br />
+                    <span>Rodríguez V.</span>
+                </h1>
+                <p class="hero-title">
+                    <i class="fas fa-microchip"></i>&nbsp; Técnico Informática &nbsp;|&nbsp;
+                    <i class="fas fa-database"></i>&nbsp; Especialista ERP &nbsp;|&nbsp;
+                    <i class="fas fa-robot"></i>&nbsp; IA Aplicada
+                </p>
+                <div class="hero-value">
+                    <strong>Propuesta de Valor:</strong> Especialista en optimizar procesos de ventas,
+                    administración y control de inventarios mediante el desarrollo de herramientas a medida
+                    y el uso estratégico de <strong>Inteligencia Artificial</strong>.
+                    Experto en <strong>Profit Plus 2k8</strong> y <strong>Valery</strong>.
+                </div>
+                <div class="hero-cta">
+                    <button id="btnPrint" class="btn btn-primary" onclick="window.print()">
+                        <i class="fas fa-file-pdf"></i> Descargar CV en PDF
+                    </button>
+                    <a href="#contact" class="btn btn-outline">
+                        <i class="fas fa-envelope"></i> Contactar
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-value">3+</div>
+                        <div class="stat-label">Años de Exp.</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">2</div>
+                        <div class="stat-label">ERP Dominados</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">10+</div>
+                        <div class="stat-label">Herramientas</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">∞</div>
+                        <div class="stat-label">Soluciones IA</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-avatar" aria-hidden="true">👨‍💻</div>
+        </div>
+    </section>
+
+    <!-- ── ABOUT ── -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="fade-in">
+                <h2 class="section-title">Sobre Mí</h2>
+                <p class="section-sub">Perfil profesional y formación académica</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card fade-in">
+                    <h3><i class="fas fa-graduation-cap"></i> Formación Académica</h3>
+                    <p>
+                        <strong>Ingeniero de Sistemas (2023)</strong> y <strong>Técnico Informática</strong>.
+                        Formación sólida en análisis de sistemas, bases de datos, redes y desarrollo de software.
+                        Residente en <strong>Güiria, Edo. Sucre, Venezuela</strong>.
+                    </p>
+                </div>
+                <div class="about-card fade-in">
+                    <h3><i class="fas fa-id-card"></i> Datos Personales</h3>
+                    <p>
+                        C.I.: <strong>V-24.716.418</strong><br />
+                        Teléfono: <strong>0412-117.6731</strong><br />
+                        Correo: <strong>henderrtj@gmail.com</strong><br />
+                        Ubicación: Güiria, Edo. Sucre, Venezuela
+                    </p>
+                </div>
+                <div class="about-card fade-in">
+                    <h3><i class="fas fa-bullseye"></i> Enfoque Profesional</h3>
+                    <p>
+                        Me especializo en tender puentes entre el negocio y la tecnología: identifico cuellos de botella
+                        en operaciones comerciales y diseño soluciones digitales que reducen tiempos, errores y costos
+                        operativos con herramientas personalizadas e IA.
+                    </p>
+                </div>
+                <div class="about-card fade-in">
+                    <h3><i class="fas fa-language"></i> Idiomas &amp; Soft Skills</h3>
+                    <p>
+                        <span class="badge badge-green">Español Nativo</span>&nbsp;
+                        <span class="badge badge-blue">Inglés Técnico</span><br /><br />
+                        Trabajo en equipo · Comunicación efectiva · Resolución de problemas · Aprendizaje continuo
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── SKILLS ── -->
+    <section id="skills" class="section" style="padding-top:0">
+        <div class="container">
+            <div class="fade-in">
+                <h2 class="section-title">Habilidades Técnicas</h2>
+                <p class="section-sub">Stack de tecnologías y herramientas dominadas</p>
+            </div>
+            <div class="skills-grid">
+
+                <div class="skill-card fade-in">
+                    <div class="skill-card-header">
+                        <div class="skill-icon"><i class="fas fa-server"></i></div>
+                        <h3>Sistemas ERP</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Profit Plus 2k8</span>
+                        <span class="skill-tag">Valery</span>
+                        <span class="skill-tag">Inventarios</span>
+                        <span class="skill-tag">Facturación</span>
+                        <span class="skill-tag">Nómina</span>
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar-label"><span>Profit Plus 2k8</span><span>95%</span></div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="95"></div>
+                        </div>
+                        <div class="skill-bar-label" style="margin-top:8px"><span>Valery ERP</span><span>90%</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="90"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-card fade-in">
+                    <div class="skill-card-header">
+                        <div class="skill-icon"><i class="fas fa-file-excel"></i></div>
+                        <h3>Microsoft Office &amp; Productividad</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Excel Avanzado</span>
+                        <span class="skill-tag">Word</span>
+                        <span class="skill-tag">PowerPoint</span>
+                        <span class="skill-tag">Macros VBA</span>
+                        <span class="skill-tag">Tablas Dinámicas</span>
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar-label"><span>Excel Avanzado</span><span>88%</span></div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="88"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-card fade-in">
+                    <div class="skill-card-header">
+                        <div class="skill-icon"><i class="fas fa-code"></i></div>
+                        <h3>Desarrollo &amp; Scripting</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Scripts de Automatización</span>
+                        <span class="skill-tag">HTML/CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">SQL</span>
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar-label"><span>Python / Scripting</span><span>80%</span></div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="80"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-card fade-in">
+                    <div class="skill-card-header">
+                        <div class="skill-icon"><i class="fas fa-robot"></i></div>
+                        <h3>Inteligencia Artificial</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Herramientas LLM</span>
+                        <span class="skill-tag">Automatización IA</span>
+                        <span class="skill-tag">Generación de Reportes</span>
+                        <span class="skill-tag">Análisis de Datos</span>
+                        <span class="skill-tag">Prompt Engineering</span>
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar-label"><span>Integración IA</span><span>85%</span></div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="85"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-card fade-in">
+                    <div class="skill-card-header">
+                        <div class="skill-icon"><i class="fas fa-network-wired"></i></div>
+                        <h3>Infraestructura &amp; Redes</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Soporte Técnico</span>
+                        <span class="skill-tag">Redes LAN/WAN</span>
+                        <span class="skill-tag">Mantenimiento Preventivo</span>
+                        <span class="skill-tag">Windows Server</span>
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar-label"><span>Soporte e Infraestructura</span><span>82%</span></div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="82"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-card fade-in">
+                    <div class="skill-card-header">
+                        <div class="skill-icon"><i class="fas fa-palette"></i></div>
+                        <h3>Diseño &amp; Multimedia</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Adobe Photoshop</span>
+                        <span class="skill-tag">Diseño Gráfico</span>
+                        <span class="skill-tag">Edición de Imagen</span>
+                        <span class="skill-tag">Material Corporativo</span>
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar-label"><span>Adobe Photoshop</span><span>75%</span></div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="75"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-card fade-in">
+                    <div class="skill-card-header">
+                        <div class="skill-icon"><i class="fas fa-handshake"></i></div>
+                        <h3>Ventas Digitales &amp; Cobranza</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Ventas Digitales</span>
+                        <span class="skill-tag">WhatsApp Business</span>
+                        <span class="skill-tag">Cuentas por Cobrar</span>
+                        <span class="skill-tag">Conciliación Bancaria</span>
+                        <span class="skill-tag">Zelle / P2P / Binance</span>
+                        <span class="skill-tag">CRM Básico</span>
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar-label"><span>Gestión Comercial</span><span>84%</span></div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="84"></div>
+                        </div>
+                        <div class="skill-bar-label" style="margin-top:8px"><span>Cobranza y
+                                Pasarelas</span><span>90%</span></div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="90"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ── SPECIALTIES ── -->
+    <section id="specialties" class="section" style="padding-top:0">
+        <div class="container">
+            <div class="fade-in">
+                <h2 class="section-title">Habilidades Específicas</h2>
+                <p class="section-sub">Lo que me hace un creador de soluciones, no solo un operador de sistemas</p>
+            </div>
+            <div class="spec-grid">
+                <div class="spec-card fade-in">
+                    <div class="spec-icon">⚙️</div>
+                    <h3>Desarrollo de Soluciones de Optimización</h3>
+                    <p>Identifico cuellos de botella en ventas o administración y programo herramientas en
+                        <strong>Python, Excel Avanzado o Scripting</strong> que reducen drásticamente el tiempo de
+                        trabajo
+                        y eliminan el error humano.
+                    </p>
+                </div>
+                <div class="spec-card fade-in">
+                    <div class="spec-icon">🤖</div>
+                    <h3>Integración de IA</h3>
+                    <p>Implementación de <strong>modelos de lenguaje y herramientas de automatización</strong>
+                        para la generación automática de reportes, análisis predictivo y mejora de la atención al
+                        cliente
+                        con respuestas inteligentes.</p>
+                </div>
+                <div class="spec-card fade-in">
+                    <div class="spec-icon">📦</div>
+                    <h3>Gestión de Inventario Inteligente</h3>
+                    <p>Uso de lógica de sistemas para <strong>predecir faltantes</strong> y automatizar pedidos
+                        mínimos/máximos en sistemas como <strong>Profit Plus y Valery</strong>, asegurando continuidad
+                        operacional sin exceso de stock.</p>
+                </div>
+                <div class="spec-card fade-in">
+                    <div class="spec-icon">🖧</div>
+                    <h3>Soporte Técnico de Infraestructura</h3>
+                    <p>Mantenimiento proactivo de los <strong>sistemas de red y servidores</strong> que sostienen
+                        la operación comercial, garantizando disponibilidad, seguridad y rendimiento óptimo del entorno
+                        IT.</p>
+                </div>
+                <div class="spec-card fade-in">
+                    <div class="spec-icon">💼</div>
+                    <h3>Ventas Digitales &amp; Cierre Remoto</h3>
+                    <p>Ejecución de ciclos de venta completos en canales digitales: captación, seguimiento y cierre.
+                        Uso de <strong>WhatsApp Business, redes sociales y embudos de conversión</strong> para
+                        maximizar la tasa de cierre y fidelización de clientes.</p>
+                </div>
+                <div class="spec-card fade-in">
+                    <div class="spec-icon">💰</div>
+                    <h3>Gestión Comercial y Cobranza Estratégica</h3>
+                    <p>Análisis de antigüedad de deuda, negociación de convenios de pago y seguimiento de
+                        <strong>cuentas por cobrar</strong>. Dominio de pasarelas digitales: <strong>Zelle,
+                            Binance P2P y conciliación bancaria</strong> para optimizar el flujo de caja.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── EXPERIENCE ── -->
+    <section id="experience" class="section" style="padding-top:0">
+        <div class="container">
+            <div class="fade-in">
+                <h2 class="section-title">Experiencia Laboral</h2>
+                <p class="section-sub">Historial profesional y logros clave</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-company">FARMAGREEN</div>
+                                <div class="timeline-role">Analista de Almacén e Inventarios</div>
+                            </div>
+                            <span class="timeline-period">2022 – 2023</span>
+                        </div>
+                        <ul class="timeline-desc">
+                            <li>Gestión integral de inventarios con <strong>Profit Plus 2k8</strong> y
+                                <strong>Valery</strong> para control de stock, entradas y salidas.
+                            </li>
+                            <li>Implementación de procesos de verificación y conciliación de inventarios que redujeron
+                                diferencias en inventario en más del 30%.</li>
+                            <li>Coordinación de despachos y recepciones de mercancía, garantizando trazabilidad
+                                completa.</li>
+                            <li>Desarrollo de reportes automatizados en Excel para seguimiento de rotación de productos.
+                            </li>
+                            <li>Soporte técnico a los sistemas ERP y mantenimiento preventivo de equipos del
+                                departamento.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-company">MANGO BAJITO</div>
+                                <div class="timeline-role">Encargado de Almacén y Logística</div>
+                            </div>
+                            <span class="timeline-period">2021</span>
+                        </div>
+                        <ul class="timeline-desc">
+                            <li>Control de stock y logística de almacén con organización de inventario físico y
+                                documental.</li>
+                            <li>Implementación de metodología FIFO para garantizar la rotación correcta de mercancía.
+                            </li>
+                            <li>Gestión de KPIs básicos de inventario usando hojas de cálculo avanzadas.</li>
+                            <li>Coordinación directa con proveedores y equipo de ventas para asegurar disponibilidad de
+                                productos.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot" style="background:var(--accent2)"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-company">Proyectos Independientes</div>
+                                <div class="timeline-role">Consultor IT &amp; Desarrollador de Soluciones</div>
+                            </div>
+                            <span class="timeline-period">2021 – Actualidad</span>
+                        </div>
+                        <ul class="timeline-desc">
+                            <li>Asesoría a PYMES en implementación y optimización de sistemas ERP.</li>
+                            <li>Desarrollo de herramientas de automatización y reportes personalizados con Python y
+                                Excel.</li>
+                            <li>Integración de soluciones basadas en IA para mejora de procesos administrativos.</li>
+                            <li>Soporte técnico y mantenimiento de infraestructura de red para clientes locales.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot" style="background:var(--success)"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-company">Freelance / Consultor Digital</div>
+                                <div class="timeline-role">Gestión de Ventas y Cobranza Digital</div>
+                            </div>
+                            <span class="timeline-period">2023 – Presente</span>
+                        </div>
+                        <ul class="timeline-desc">
+                            <li>Ejecución de ciclos de venta completos en entornos digitales, desde la captación hasta
+                                el cierre mediante <strong>WhatsApp Business y redes sociales</strong>.</li>
+                            <li>Implementación de sistemas de cobranza preventiva que redujeron los tiempos de retorno
+                                de capital en carteras de clientes.</li>
+                            <li>Uso de pasarelas de pago digitales: <strong>Zelle, Binance P2P</strong> y transferencias
+                                bancarias con conciliación automatizada.</li>
+                            <li>Uso de herramientas de IA para redactar scripts de venta y recordatorios de pago
+                                personalizados que mejoran la tasa de recuperación.</li>
+                            <li>Análisis de antigüedad de deuda y negociación de convenios de pago adaptados al perfil
+                                de cada cliente.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── PORTFOLIO ── -->
+    <section id="portfolio" class="section" style="padding-top:0">
+        <div class="container">
+            <div class="fade-in">
+                <h2 class="section-title">Proyectos Personales</h2>
+                <p class="section-sub">Proyectos reales desarrollados de forma independiente — soluciones funcionales
+                    para problemas concretos</p>
+            </div>
+            <div class="portfolio-grid">
+
+                <div class="portfolio-card fade-in">
+                    <div class="portfolio-num">01</div>
+                    <div class="portfolio-icon">�</div>
+                    <h3>Sistema de Inventario</h3>
+                    <p>Aplicación de gestión de inventario desarrollada desde cero para controlar entradas, salidas y
+                        existencias de productos. Incluye alertas de stock mínimo, historial de movimientos y reportes
+                        exportables para soporte de decisiones operativas.</p>
+                    <div class="portfolio-tags">
+                        <span class="portfolio-tag">Python</span>
+                        <span class="portfolio-tag">Base de Datos</span>
+                        <span class="portfolio-tag">ERP</span>
+                        <span class="portfolio-tag">Reportes</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-card fade-in">
+                    <div class="portfolio-num">02</div>
+                    <div class="portfolio-icon">📈</div>
+                    <h3>Suite de Herramientas P2P Binance</h3>
+                    <p>Conjunto de herramientas para operar en el mercado P2P de Binance: panel de control de órdenes,
+                        registro de operaciones, calculadora de márgenes y módulo de seguimiento de contraparte.
+                        Optimiza el flujo de trading y reduce el tiempo por operación.</p>
+                    <div class="portfolio-tags">
+                        <span class="portfolio-tag">Binance API</span>
+                        <span class="portfolio-tag">JavaScript</span>
+                        <span class="portfolio-tag">HTML/CSS</span>
+                        <span class="portfolio-tag">Trading P2P</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-card fade-in">
+                    <div class="portfolio-num">03</div>
+                    <div class="portfolio-icon">💱</div>
+                    <h3>Calculadoras de Divisas &amp; Cambio</h3>
+                    <p>Tres herramientas de conversión de moneda: <strong>Calculadora Zelle-USDT</strong> para
+                        operaciones cripto, <strong>Calculadora de Cambio</strong> con tasas en tiempo real, y
+                        <strong>Calculadora T</strong> para cálculo rápido de tarifas de transferencia entre divisas.
+                    </p>
+                    <div class="portfolio-tags">
+                        <span class="portfolio-tag">JavaScript</span>
+                        <span class="portfolio-tag">HTML/CSS</span>
+                        <span class="portfolio-tag">USDT / Zelle</span>
+                        <span class="portfolio-tag">Tasas BCV</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-card fade-in">
+                    <div class="portfolio-num">04</div>
+                    <div class="portfolio-icon">🍽️</div>
+                    <h3>Sistema de Gestión para Restaurante</h3>
+                    <p>Plataforma web completa para administración de restaurante: toma de pedidos por mesa,
+                        gestión de menú, control de caja y reporte de ventas diarias. Diseñada para agilizar
+                        la operación del personal de sala y cocina.</p>
+                    <div class="portfolio-tags">
+                        <span class="portfolio-tag">HTML/CSS/JS</span>
+                        <span class="portfolio-tag">Gestión de Pedidos</span>
+                        <span class="portfolio-tag">Caja</span>
+                        <span class="portfolio-tag">Reportes</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-card fade-in">
+                    <div class="portfolio-num">05</div>
+                    <div class="portfolio-icon">🌐</div>
+                    <h3>Blog &amp; Catálogos Digitales</h3>
+                    <p>Desarrollo de sitio web tipo blog y catálogo digital de productos para negocios locales.
+                        Incluye gestión de publicaciones, galería de productos con filtros por categoría,
+                        formulario de contacto y diseño responsivo optimizado para móviles.</p>
+                    <div class="portfolio-tags">
+                        <span class="portfolio-tag">HTML5</span>
+                        <span class="portfolio-tag">CSS3</span>
+                        <span class="portfolio-tag">JavaScript</span>
+                        <span class="portfolio-tag">Responsive</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-card fade-in">
+                    <div class="portfolio-num">06</div>
+                    <div class="portfolio-icon">⚙️</div>
+                    <h3>Scripts de Automatización PowerShell</h3>
+                    <p>Colección de scripts PowerShell para automatización de tareas administrativas en Windows:
+                        instalación masiva de software, limpieza del sistema, auditoría de equipos en red y
+                        generación de reportes de inventario de hardware/software para entornos corporativos.</p>
+                    <div class="portfolio-tags">
+                        <span class="portfolio-tag">PowerShell</span>
+                        <span class="portfolio-tag">Windows</span>
+                        <span class="portfolio-tag">Automatización</span>
+                        <span class="portfolio-tag">Auditoría IT</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-card fade-in">
+                    <div class="portfolio-num">07</div>
+                    <div class="portfolio-icon">🎵</div>
+                    <h3>Music App</h3>
+                    <p>Aplicación web de reproducción de música con interfaz moderna. Permite explorar y reproducir
+                        canciones, gestionar listas de reproducción personalizadas y visualizar información de artistas.
+                        Proyecto de exploración de APIs multimedia y diseño de interfaz de usuario.</p>
+                    <div class="portfolio-tags">
+                        <span class="portfolio-tag">JavaScript</span>
+                        <span class="portfolio-tag">HTML/CSS</span>
+                        <span class="portfolio-tag">Audio API</span>
+                        <span class="portfolio-tag">UI/UX</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-card fade-in">
+                    <div class="portfolio-num">08</div>
+                    <div class="portfolio-icon">🏙️</div>
+                    <h3>Proyecto Güiria – Herramientas Locales</h3>
+                    <p>Conjunto de herramientas digitales desarrolladas para satisfacer necesidades del entorno local
+                        en Güiria: directorio de comercios, información de servicios públicos y utilidades
+                        de uso cotidiano adaptadas a la realidad socioeconómica regional.</p>
+                    <div class="portfolio-tags">
+                        <span class="portfolio-tag">HTML/CSS/JS</span>
+                        <span class="portfolio-tag">Comunidad</span>
+                        <span class="portfolio-tag">Utilidades</span>
+                        <span class="portfolio-tag">Edo. Sucre</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ── CONTACT ── -->
+    <section id="contact" class="section" style="padding-top:0">
+        <div class="container">
+            <div class="fade-in">
+                <h2 class="section-title">Contacto</h2>
+                <p class="section-sub">¿Tienes un proyecto o reto operativo? Conversemos.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info fade-in">
+                    <h3>Hablemos de tu próximo proyecto</h3>
+                    <p>Estoy dispuesto a <strong>cubrir cualquier puesto dentro de la empresa</strong> — desde el área
+                        IT y ERP hasta ventas, administración o logística. Mi prioridad es <strong>aportar valor desde
+                            el primer día y aprender las habilidades nuevas que el rol requiera</strong>, adaptándome
+                        con rapidez al entorno de trabajo y a las herramientas de la organización.</p>
+
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+                        <div class="contact-item-text">
+                            <span>Teléfono / WhatsApp</span>
+                            <strong>0412-117.6731</strong>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-item-text">
+                            <span>Correo Electrónico</span>
+                            <strong>henderrtj@gmail.com</strong>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fas fa-id-badge"></i></div>
+                        <div class="contact-item-text">
+                            <span>Cédula de Identidad</span>
+                            <strong>V-24.716.418</strong>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-item-text">
+                            <span>Ubicación</span>
+                            <strong>Güiria, Edo. Sucre, Venezuela</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-card fade-in">
+                    <h3><i class="fas fa-file-pdf" style="color:var(--accent)"></i>&nbsp; Currículum Vitae</h3>
+                    <p>Descarga mi CV completo en PDF o imprímelo directamente desde el navegador.</p>
+                    <div class="cv-preview">
+                        <i class="fas fa-file-pdf"></i>
+                        <p><strong>Hender_Rodriguez_CV.pdf</strong><br />Currículum Vitae Profesional completo<br />con
+                            experiencia, habilidades y referencias.</p>
+                    </div>
+                    <button class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:12px"
+                        onclick="window.print()">
+                        <i class="fas fa-print"></i>&nbsp; Imprimir / Guardar como PDF
+                    </button>
+                    <a href="Hender_Rodriguez_CV.pdf" download class="btn btn-outline"
+                        style="width:100%;justify-content:center">
+                        <i class="fas fa-download"></i>&nbsp; Descargar PDF (si está subido)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">Hender José Rodríguez Villarroel</div>
+            <p style="margin-top:6px">Ingeniero de Sistemas &amp; Especialista ERP &nbsp;·&nbsp; Güiria, Edo. Sucre,
+                Venezuela</p>
+            <p style="margin-top:8px;font-size:.75rem">© 2025 · Portafolio Digital · Desarrollado con HTML5, CSS3 &amp;
+                JavaScript</p>
+        </div>
+    </footer>
+
+    <!-- ── JAVASCRIPT ── -->
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+        navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+        // Scroll-based navbar shrink
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').style.padding = window.scrollY > 50 ? '10px 0' : '16px 0';
+        });
+
+        // Intersection Observer for fade-in + skill bars
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Animate skill bars inside the revealed element
+                    entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                        bar.style.width = bar.dataset.width + '%';
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Stat counter animation
+        function animateCounters() {
+            document.querySelectorAll('.stat-value').forEach(el => {
+                const text = el.textContent.trim();
+                const num = parseFloat(text);
+                if (isNaN(num)) return;
+                let start = 0;
+                const duration = 1400;
+                const step = 16;
+                const inc = num / (duration / step);
+                const timer = setInterval(() => {
+                    start = Math.min(start + inc, num);
+                    el.textContent = Number.isInteger(num) ? Math.round(start) + (text.includes('+') ? '+' : '') : start.toFixed(1);
+                    if (start >= num) clearInterval(timer);
+                }, step);
+            });
+        }
+
+        const heroObserver = new IntersectionObserver(entries => {
+            if (entries[0].isIntersecting) { animateCounters(); heroObserver.disconnect(); }
+        }, { threshold: 0.5 });
+        heroObserver.observe(document.querySelector('.hero-stats'));
+
+        // Active nav link highlight on scroll
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY + 100;
+            sections.forEach(sec => {
+                const top = sec.offsetTop;
+                const height = sec.offsetHeight;
+                const id = sec.getAttribute('id');
+                const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+                if (link) {
+                    if (scrollY >= top && scrollY < top + height) link.style.color = 'var(--accent)';
+                    else link.style.color = '';
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
